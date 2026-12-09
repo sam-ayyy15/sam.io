@@ -255,6 +255,115 @@
   border-radius: 30px;
 }
 
+/* Featured achievement (SkyWatch Bharat): a raised card, the whole of it one
+   link, with a picture and one clear button, so it reads as something to open
+   rather than another line in the list. */
+.research-col li.research-feature {
+  display: block;
+  padding: 8px 0 18px;
+}
+
+.research-feature-card {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+  padding: 14px;
+  border-radius: 18px;
+  background: var(--surfaceColor);
+  border: 1px solid rgba(140, 11, 38, 0.16);
+  box-shadow: 0 22px 40px -28px rgba(140, 11, 38, 0.55);
+  color: inherit;
+  transition: transform 0.45s var(--easeOut), box-shadow 0.45s var(--easeOut),
+    border-color 0.3s;
+}
+
+.research-feature-card:hover,
+.research-feature-card:focus-visible {
+  color: inherit;
+  transform: translateY(-4px);
+  border-color: var(--accentColor);
+  box-shadow: 0 30px 50px -28px rgba(140, 11, 38, 0.7);
+}
+
+.research-feature-img {
+  aspect-ratio: 16 / 11;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #191714;
+}
+
+.research-feature-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+  transition: transform 0.9s var(--easeOut);
+}
+
+.research-feature-card:hover .research-feature-img img {
+  transform: scale(1.06);
+}
+
+.research-feature-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+}
+
+.research-col li .research-feature-tag {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--accentColor);
+}
+
+.research-col li .research-feature-body strong {
+  font-size: 22px;
+  letter-spacing: -0.01em;
+}
+
+.research-col li .research-feature-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.research-col li .research-feature-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: var(--accentColor);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 700;
+  transition: background 0.3s, gap 0.3s var(--easeOut);
+}
+
+.research-feature-card:hover .research-feature-cta {
+  background: var(--accentDeep);
+  gap: 12px;
+}
+
+@media only screen and (max-width: 520px) {
+  .research-feature-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .research-feature-img {
+    aspect-ratio: 16 / 9;
+  }
+}
+
 .research-inline-icon {
   color: var(--accentColor);
 }

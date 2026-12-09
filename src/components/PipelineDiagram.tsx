@@ -1,3 +1,5 @@
+import "./styles/PipelineDiagram.css";
+
 type Node = { id: string; x: number; y: number; label: string; sub?: string; accent?: boolean };
 type Edge = [string, string];
 
@@ -11,7 +13,7 @@ const H = 58;
  * Data "flows" along the edges via stroke-dashoffset, only while the slide
  * is active (.is-active on the parent) so idle slides cost nothing.
  */
-const PipelineDiagram = ({ diagram }: { diagram: Diagram }) => {
+const PipelineDiagram = ({ diagram, className = "" }: { diagram: Diagram; className?: string }) => {
   const byId = Object.fromEntries(diagram.nodes.map((n) => [n.id, n]));
   const path = ([a, b]: Edge) => {
     const s = byId[a];
@@ -25,7 +27,7 @@ const PipelineDiagram = ({ diagram }: { diagram: Diagram }) => {
   };
 
   return (
-    <figure className="pipeline">
+    <figure className={`pipeline ${className}`}>
       <svg viewBox="0 0 760 400" role="img" aria-label={diagram.caption}>
         <defs>
           <pattern id="pipeline-dots" width="22" height="22" patternUnits="userSpaceOnUse">

@@ -7,6 +7,17 @@ export function initialFX() {
   smoother.paused(false);
   document.getElementsByTagName("main")[0].classList.add("main-active");
 
+  // Arriving with a section in the URL (e.g. "Achievements" on the SkyWatch
+  // page links to /#achievements): the loader kept the page at the top, so glide there.
+  const hash = window.location.hash;
+  let target: Element | null = null;
+  try {
+    target = hash.length > 1 ? document.querySelector(hash) : null;
+  } catch {
+    target = null;
+  }
+  if (target) window.setTimeout(() => smoother.scrollTo(target, true, "top 120px"), 450);
+
   const landingText = new SplitText(
     [".landing-info h3", ".landing-intro h2", ".landing-intro h1"],
     {

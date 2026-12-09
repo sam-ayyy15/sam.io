@@ -1,4 +1,4 @@
-import { MdArrowOutward } from "react-icons/md";
+import { MdArrowForward, MdArrowOutward } from "react-icons/md";
 import { HiOutlineAcademicCap, HiOutlineTrophy, HiOutlineHeart } from "react-icons/hi2";
 import "./styles/Research.css";
 
@@ -97,11 +97,35 @@ const Research = () => {
               ))}
             </ul>
           </div>
-          <div className="research-col" data-reveal>
+          <div className="research-col" id="achievements" data-reveal>
             <h4>
               <HiOutlineTrophy /> Achievements
             </h4>
             <ul>
+              <li className="research-feature">
+                <a href="/skywatch/" className="research-feature-card" data-cursor="disable">
+                  <div className="research-feature-img">
+                    <img
+                      src="/images/skywatch/overview-dark.webp"
+                      alt=""
+                      width={1440}
+                      height={900}
+                      loading="lazy"
+                    />
+                  </div>
+                  <div className="research-feature-body">
+                    <span className="research-feature-tag">Hackathon project · Team of 4</span>
+                    <strong>SkyWatch Bharat</strong>
+                    <span className="research-feature-text">
+                      India's fires, earthquakes, floods, cyclones and air pollution on one
+                      dashboard, from five public data sources.
+                    </span>
+                    <span className="research-feature-cta">
+                      See how it's built <MdArrowForward />
+                    </span>
+                  </div>
+                </a>
+              </li>
               <li>
                 <div>
                   <strong>HackToFuture 3.0 — Top 5</strong>

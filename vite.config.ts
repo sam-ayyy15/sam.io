@@ -16,14 +16,23 @@ export default defineConfig({
   build: {
     target: "es2020",
     rollupOptions: {
+      // Two pages: the portfolio and the SkyWatch Bharat project page (/skywatch/).
+      input: {
+        main: "index.html",
+        skywatch: "skywatch/index.html",
+      },
       output: {
-        // Split big, rarely-changing libraries into their own long-cacheable chunks
-        manualChunks: {
-          three: ["three"],
-          gsap: ["gsap", "@gsap/react"],
-          r3f: ["@react-three/fiber", "@react-three/drei"],
-          physics: ["@react-three/rapier"],
-          postfx: ["@react-three/postprocessing"],
+        // Split big, rarely-changing libraries into their own long-cacheable
+        // chunks. React gets its own chunk so the SkyWatch page, which has
+        // no 3D, doesn't have to download three.js along with it.
+        manualChunks(id: string) {
+          if (!id.includes("node_modules")) return;
+          if (/node_modules\/(react|react-dom|scheduler)\//.test(id)) return "react";
+          if (/node_modules\/three\//.test(id)) return "three";
+          if (/node_modules\/(gsap|@gsap)\//.test(id)) return "gsap";
+          if (/node_modules\/@react-three\/(fiber|drei)\//.test(id)) return "r3f";
+          if (/node_modules\/@react-three\/rapier\//.test(id)) return "physics";
+          if (/node_modules\/@react-three\/postprocessing\//.test(id)) return "postfx";
         },
       },
     },
